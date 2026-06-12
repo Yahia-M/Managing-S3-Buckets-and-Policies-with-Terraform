@@ -58,7 +58,7 @@ Once the update is complete, install Git by running:
 3. **Clone the Repository**
 
 Use the following command to clone the required repository:  
- git clone https://github.com/Yahia-M/LAB-Managing-S3-Buckets-and-Policies-with-Terraform.git
+ `git clone https://github.com/Yahia-M/LAB-Managing-S3-Buckets-and-Policies-with-Terraform.git`
 
 *   
 4. **Change into the Cloned Directory**
