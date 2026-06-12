@@ -51,7 +51,7 @@ Use the provided credentials to connect to your virtual machine:
 2. **Install Git**
 
 Once the update is complete, install Git by running:  
- sudo yum install git \-y
+ `sudo yum install git \-y`
 
 *   
   * Enter your password once prompted.  
@@ -64,13 +64,13 @@ Use the following command to clone the required repository:
 4. **Change into the Cloned Directory**
 
 Navigate into the cloned repository:  
- cd LAB-Managing-S3-Buckets-and-Policies-with-Terraform
+ `cd LAB-Managing-S3-Buckets-and-Policies-with-Terraform`
 
 *   
 5. **Ensure a Unique S3 Name**
 
 Run the following, which will change the terraform so a unique bucket name will be created:  
- sed \-i 's/bucket \= "globo-ps-bucket"/bucket\_prefix \= "globo-ps-bucket"/' main.tf
+ `sed \-i 's/bucket \= "globo-ps-bucket"/bucket\_prefix \= "globo-ps-bucket"/' main.tf`
 
 * 
 
@@ -79,13 +79,13 @@ Run the following, which will change the terraform so a unique bucket name will 
 1. **Make Sure the Script Is Executable**
 
 Before running the script, make sure it has executable permissions:  
- chmod \+x install.sh
+ `chmod \+x install.sh`
 
 *   
 2. **Run the Install Script**
 
 Execute the script to install the necessary packages:  
- ./install.sh
+ `./install.sh`
 
 *   
   * The script will download and install all the required dependencies for this lab.  
@@ -109,14 +109,14 @@ In the directory containing your `main.tf` file, run the following command to in
 2. **Run Terraform Plan**
 
 Use the following command to see a preview of the changes that Terraform will make to your infrastructure:  
- terraform plan
+ `terraform plan`
 
 *   
   * This command will show you which resources will be created, updated, or deleted without making any actual changes, and will take quite a few minutes.  
 3. **Apply Terraform Configuration**
 
 To apply the changes and create the resources defined in your `main.tf` file, run the following command:  
- terraform apply \--auto-approve
+ `terraform apply \--auto-approve`
 
 *   
   * This command will also take quite a few minutes.
