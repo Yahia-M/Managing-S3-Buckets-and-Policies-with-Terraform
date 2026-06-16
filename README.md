@@ -2,40 +2,18 @@
 
 ## **Log into Your Virtual Machine and Create a User**
 
-1. **Connect to the Virtual Machine**
-
-   * Use the **Launch Instant Terminal** button to click into your virtual machine.
-
-Use the provided credentials to connect to your virtual machine:
-
- ssh cloud\_user@your\_vm\_public\_ip\_address
-
-*   
-  * Use `cloud_user` as your username and replace `your_vm_public_ip_address` with the IP address of your virtual machine.
-
-  * Type `y` when asked “Do you want to continue connecting?”.
-
-  * Enter your password that has been provided to you for the lab.
-
-2. **Open AWS Lab Link in Incognito Window**
-
-   * Use the **Open Link in Incognito Window** button and paste the copied link into an Incognito Window.  
-   * Log in using your provided credentials.  
-3. **Navigate to Identity and Access Management (IAM)**
-
-   * In the AWS Console, search for and select **IAM**.  
-4. **Create a New User**
+1. **Create a New User**
 
    * Click on **Users** in the left sidebar, then click the **Create user** button.  
    * Enter `terraform-user` as the **User name** and click **Next**.  
-5. **Assign Permissions**
+2. **Assign Permissions**
 
    * On the **Set permissions** page, select **Attach policies directly**.  
    * Search for and select the **AdministratorAccess** policy to provide full permissions and click **Next**.  
-6. **Complete User Creation**
+3. **Complete User Creation**
 
    * Click **Create user**.  
-7. **Create and Download Access Keys**
+4. **Create and Download Access Keys**
 
    * After the user is created, click on the user, then navigate to the **Security credentials** tab.  
    * Click **Create access key**, then **Command Line Interface (CLI)**. Click the **Confirmation** checkbox, and **Next**.  
@@ -43,53 +21,30 @@ Use the provided credentials to connect to your virtual machine:
    * Click the **Done** button.  
    * If the **Continue without viewing or downloading** screen pops up, click the **Continue** button.
 
-## **Install Git and Clone Your Repository**
-
-1. **Head Back to the VM CLI**
-
-   * If your VM disconnects repeat the **1\. Connect to the Virtual Machine** step in the **Log into Your Virtual Machine and Create a User** objective.  
-2. **Install Git**
-
-Once the update is complete, install Git by running:  
- `sudo yum install git \-y`
-
-*   
-  * Enter your password once prompted.  
-3. **Clone the Repository**
+## **Clone Your Repository**
+ 
+1. **Clone the Repository**
 
 Use the following command to clone the required repository:  
  `git clone https://github.com/Yahia-M/LAB-Managing-S3-Buckets-and-Policies-with-Terraform.git`
 
 *   
-4. **Change into the Cloned Directory**
+2. **Change into the Cloned Directory**
 
 Navigate into the cloned repository:  
  `cd LAB-Managing-S3-Buckets-and-Policies-with-Terraform`
 
 *   
-5. **Ensure a Unique S3 Name**
+3. **Ensure a Unique S3 Name**
 
 Run the following, which will change the terraform so a unique bucket name will be created:  
  `sed \-i 's/bucket \= "globo-ps-bucket"/bucket\_prefix \= "globo-ps-bucket"/' main.tf`
 
 * 
 
-## **Run the Install Script and Configure AWS**
+## **Configure AWS**
 
-1. **Make Sure the Script Is Executable**
-
-Before running the script, make sure it has executable permissions:  
- `chmod \+x install.sh`
-
-*   
-2. **Run the Install Script**
-
-Execute the script to install the necessary packages:  
- `./install.sh`
-
-*   
-  * The script will download and install all the required dependencies for this lab.  
-3. **Set Up AWS Credentials**
+1. **Set Up AWS Credentials**
 
 Configure the AWS CLI with the credentials from the AWS user you created earlier:  
  aws configure
